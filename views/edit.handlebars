@@ -1,0 +1,22 @@
+<div id="container">
+    <div id="container">
+    <a href="/flashcards/add" id="addBtn">Add</a>
+    <a href="/flashcards/list" id="toList">Cards</a>
+    <form method="POST" action="/flashcards/{{card.id}}/edit">
+        <label for="category">Categoria</label>
+        <input type="text" id="category" name="category" required value="{{card.category}}">
+
+        <label for="front">Frente</label>
+        <input type="text" id="front" name="front" required value="{{card.front}}">
+
+        <label for="back">Resposta</label>
+        <input type="text" id="back" name="back" required value="{{card.back}}">
+
+        <button type="submit"><img src="/imgs/add.svg"></button>
+        
+    </form>
+</div>
+
+</div>
+
+

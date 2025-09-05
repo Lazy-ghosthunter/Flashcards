@@ -1,0 +1,39 @@
+<div id="top">
+  <div id="categorias">
+    <form method="GET" action="/" id="categoryForm">
+      <label for="category">Category ❖</label>
+      <input list="categories" id="category" name="category" placeholder="{{selectedCategory}}"/>
+      <datalist id="categories">
+        {{#each categories}}
+          <option value="{{this.category}}"></option>
+        {{/each}}
+      </datalist>
+    </form>
+    
+  </div>
+  <a href="/flashcards/list" id="toList"><img src="/imgs/toAdd.svg" /></a>
+</div>
+<div id="cardsides">
+
+  <div id="cardFront">
+    {{#if card}}
+      <p>{{card.front}}</p>
+    {{else}}
+      <p>No card found for this category.</p>
+    {{/if}}
+    <a href="/flashcards/{{card.id}}/edit"><img src="/imgs/editpencil.svg" /></a>
+  </div>
+
+  <div id="cardBack">
+    
+    <p>{{card.back}}</p>
+    
+    <a href="/flashcards/{{card.id}}/edit"><img src="/imgs/editpencil.svg" /></a>
+  </div>
+
+</div>
+<div id="controls">
+  <a href="/flashcards/previous?category={{selectedCategory}}"><img src="/imgs/previous.svg"></a>
+  <img src="/imgs/play.svg">
+  <a href="/?category={{selectedCategory}}"><img src="/imgs/next.svg"></a>
+</div>

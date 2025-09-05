@@ -1,0 +1,33 @@
+<div id="top">
+<div id="categorias">
+  <form method="GET" action="/" id="categoryForm" >
+  <label for="category">Category ❖</label>
+  <input list="categories" id="category" name="category" {{#if selectedCategory}} placeholder="{{selectedCategory}}" {{else}} placeholder="Escolha uma categoria!" {{/if}}>
+  <datalist id="categories">
+    {{#each categories}}
+      <option value="{{this.category}}"></option>
+    {{/each}}
+  </datalist>
+  </form>
+  <script>
+    document.getElementById('category').addEventListener('change', function() {
+      document.getElementById('categoryForm').submit();
+    });
+  </script>
+  </div>
+  <a href="/flashcards/list" id="toList"><img src="/imgs/toAdd.svg"></a>
+</div>
+
+<div id="card">
+  {{#if card}}
+    <p>{{card.front}}</p>
+  {{else}}
+    <p>No card found for this category.</p>
+  {{/if}}
+  <a href="/flashcards/{{card.id}}/edit"><img src="/imgs/editpencil.svg"></a>
+</div>
+<div id="controls">
+    <a href="/flashcards/previous?category={{selectedCategory}}"><img src="/imgs/previous.svg"></a>
+    <a href="/flashcards/{{card.id}}/revealed?category={{selectedCategory}}"><img src="/imgs/play.svg"></a>
+    <a href="/?category={{selectedCategory}}"><img src="/imgs/next.svg"></a>
+</div>

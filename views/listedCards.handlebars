@@ -1,0 +1,15 @@
+<div id="container">
+    <a href="/flashcards/add" id="addBtn">Add</a>
+    <ul>
+        {{#each cards}}
+            <li>
+                {{category}} - {{front}} - {{back}}
+                <a href="/flashcards/{{id}}/edit"><img src="/imgs/editpencil.svg"></a>
+                <a href="/flashcards/{{id}}/excluir"><img src="/imgs/delete.svg"></a>
+            </li>
+        {{/each}}
+    </ul>
+
+    <a href="/" id="return"><img src="/imgs/return.svg"></a>
+
+</div>
